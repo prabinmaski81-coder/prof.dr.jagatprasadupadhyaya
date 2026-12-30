@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Awards, honors, fellowships, and other achievements of Prof. Dr. Jagat Prasad Upadhyaya."
+    />
+    <title>Achievements &amp; Honors — The Pustakalaya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="achievements">
+    <a class="skip-link" href="#achievements-list">Skip to achievements</a>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="The Pustakalaya home">
+          <span class="brand-mark" id="brand-monogram">JPU</span>
+          <span class="brand-text">
+            <span class="brand-title" id="brand-title">Prof. Dr. Jagat Prasad Upadhyaya</span>
+            <span class="brand-sub" id="brand-subtitle">Author Archive &amp; Reading Room</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="biography-en.html">Biography</a>
+          <a href="achievements.html" class="is-active" aria-current="page">Achievements</a>
+          <a href="books.html">Books</a>
+          <span class="nav-auth-slot" id="nav-auth-slot"></span>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="index.html">Home</a>
+        <a href="biography-en.html">Biography</a>
+        <a href="achievements.html" class="is-active" aria-current="page">Achievements</a>
+        <a href="books.html">Books</a>
+        <div class="mobile-auth-slot" id="mobile-auth-slot"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="books-page-hero" aria-labelledby="achievements-page-heading">
+        <div class="hero-glow books-glow" aria-hidden="true"></div>
+        <div class="container books-page-hero-inner">
+          <div>
+            <a href="index.html" class="back-link">← Back to Author Profile</a>
+            <p>
+            <p class="eyebrow books-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span id="achievements-author-label">Prof. Dr. Jagat Prasad Upadhyaya</span>
+            </p>
+          </p>
+            <h1 class="books-page-title" id="achievements-page-heading">Achievements &amp; Honors</h1>
+            <p class="books-page-lead" id="achievements-page-lead">
+              Awards, honors, fellowships, and recognition managed from the admin dashboard.
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter achievements by category" id="achievements-filters"></div>
+        </div>
+      </section>
+
+      <section class="section books-catalogue-section" id="achievements-list" aria-label="Achievements catalogue">
+        <div class="container">
+          <ol class="achievements-list" id="all-achievements-list"></ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand" id="footer-brand">The Pustakalaya</p>
+          <p class="footer-note" id="footer-note"></p>
+        </div>
+        <div class="footer-links" id="footer-links"></div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span id="footer-year"></span> <span id="footer-author"></span>. All rights reserved.</span>
+        <a href="#top" class="back-to-top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

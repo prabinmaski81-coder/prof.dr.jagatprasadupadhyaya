@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Dashboard — The Pustakalaya Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-admin-page="dashboard">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/dashboard" class="brand">
+          <span class="brand-mark">JPU</span>
+          <span class="brand-text">
+            <span class="brand-title">Dr.Jagat Prasad Upadhyaya</span>
+            <span class="brand-sub">Private Admin Console · Port 4000</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Admin navigation">
+          <a href="http://localhost:3000/books" target="_blank" rel="noopener noreferrer">View Public Library ↗</a>
+          <span class="nav-user-pill" id="admin-user-pill">
+            <span class="role-dot is-admin" aria-hidden="true"></span>
+            <span id="admin-nav-name">Admin</span>
+            <span class="nav-role-tag">Owner</span>
+          </span>
+          <button type="button" class="nav-logout-btn" id="admin-logout-btn">Log Out</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="admin-workspace" hidden>
+      <section class="books-page-hero" aria-labelledby="admin-heading">
+        <div class="hero-glow books-glow" aria-hidden="true"></div>
+        <div class="container books-page-hero-inner">
+          <div>
+            <p class="eyebrow books-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Shared Backend Library Manager</span>
+            </p>
+            <h1 class="books-page-title" id="admin-heading">Manage Library Books</h1>
+            <p class="books-page-lead">
+              Every book added, updated, or removed here writes directly to the shared database (<code>data/books.json</code> &amp; <code>uploads/</code>) and appears live on the public site at <code>localhost:3000/books</code>.
+            </p>
+            <p class="books-page-lead">
+              Every book added, updated, or removed here writes directly to the shared database (<code>data/books.json</code> &amp; <code>removed/</code>) and appears live on the public site at <code>localhost:3000/books</code>.
+            </p>
+          </div>
+          <div class="admin-header-actions">
+            <a href="#admin-achievements" class="btn btn-ghost">Manage Achievements ↓</a>
+            <a href="http://localhost:3000/books" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              Open Public Books ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-stats-section" aria-label="Library stats">
+        <div class="container admin-stats-grid">
+          <div class="admin-stat-card">
+            <span class="admin-stat-value" id="stat-total-books">0</span>
+            <span class="admin-stat-label">Total Books</span>
+          </div>
+          <div class="admin-stat-card">
+            <span class="admin-stat-value" id="stat-categories">0</span>
+            <span class="admin-stat-label">Categories</span>
+          </div>
+          <div class="admin-stat-card">
+            <span class="admin-stat-value" id="stat-uploaded-pdfs">0</span>
+            <span class="admin-stat-label">Uploaded PDFs</span>
+          </div>
+          <div class="admin-stat-card">
+            <span class="admin-stat-value" id="stat-users">0</span>
+            <span class="admin-stat-label">Accounts</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section admin-main-section">
+        <div class="container admin-grid">
+          <!-- Add / Edit Form -->
+          <div class="admin-panel">
+            <div class="admin-panel-head">
+              <h2 class="admin-panel-title" id="book-form-title">Add New Book</h2>
+              <button type="button" class="text-link-btn" id="cancel-edit-btn" hidden>
+                Cancel Edit
+              </button>
+            </div>
+
+            <div id="admin-toast" class="auth-alert" role="status" hidden></div>
+
+            <form id="admin-book-form" class="admin-form" novalidate>
+              <input type="hidden" id="editing-book-id" value="" />
+
+              <div class="form-field">
+                <label for="book-title">Book Title *</label>
+                <input type="text" id="book-title" placeholder="e.g. Echoes of the Valley" required />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="book-subtitle">Subtitle</label>
+                  <input type="text" id="book-subtitle" placeholder="e.g. A Novel" />
+                </div>
+                <div class="form-field">
+                  <label for="book-year">Year</label>
+                  <input type="text" id="book-year" placeholder="2026" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="book-category">Category *</label>
+                  <input type="text" id="book-category" list="category-suggestions" placeholder="Novel, Essays, Poetry..." required />
+                  <datalist id="category-suggestions">
+                    <option value="Novel"></option>
+                    <option value="Short Stories"></option>
+                    <option value="Essays"></option>
+                    <option value="Poetry"></option>
+                    <option value="History"></option>
+                    <option value="Memoir"></option>
+                  </datalist>
+                </div>
+                <div class="form-field">
+                  <label for="book-pages">Length (Display)</label>
+                  <input type="text" id="book-pages" placeholder="e.g. 280 pp." />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="book-language">Language</label>
+                  <input type="text" id="book-language" value="English" placeholder="English" />
+                </div>
+                <div class="form-field">
+                  <label for="book-isbn">ISBN (optional)</label>
+                  <input type="text" id="book-isbn" placeholder="978-0-000-00000-0" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="book-summary">Short Description *</label>
+                <textarea id="book-summary" rows="3" placeholder="Brief synopsis shown beside the book cover..." required></textarea>
+              </div>
+
+              <div class="upload-group">
+                <div class="upload-group-head">
+                  <span class="upload-label">Front-Page Cover Image</span>
+                  <span class="upload-hint">Upload an image (saved to uploads/covers/) or leave blank for auto-cover</span>
+                </div>
+                <div class="cover-upload-row">
+                  <div class="cover-preview-box">
+                    <img id="cover-preview-img" src="/images/covers/echoes-of-the-valley.svg" alt="Cover preview" hidden />
+                    <span id="cover-preview-empty">Preview</span>
+                  </div>
+                  <div class="cover-upload-inputs">
+                    <input type="file" id="book-cover-file" accept="image/*" class="file-input" />
+                    <span class="input-divider-text">or enter image path / URL</span>
+                    <input type="text" id="book-cover-url" placeholder="images/covers/my-book.jpg or https://..." />
+                  </div>
+                </div>
+              </div>
+
+              <div class="upload-group">
+                <div class="upload-group-head">
+                  <span class="upload-label">Book PDF File *</span>
+                  <span class="upload-hint">Upload a real PDF (saved to uploads/pdfs/) or enter a path/URL</span>
+                </div>
+                <input type="file" id="book-pdf-file" accept="application/pdf,.pdf" class="file-input" />
+                <span class="pdf-selected-note" id="pdf-selected-note">No PDF uploaded yet.</span>
+                <span class="input-divider-text">or enter PDF path / URL</span>
+                <input type="text" id="book-pdf-url" placeholder="books/my-book.pdf or https://..." />
+              </div>
+
+              <label class="checkbox-field">
+                <input type="checkbox" id="book-featured" />
+                <span>Mark as featured book</span>
+              </label>
+
+              <button type="submit" class="btn btn-primary auth-submit" id="book-submit-btn">
+                + Add Book to Shared Library
+              </button>
+            </form>
+          </div>
+
+          <!-- Books List + Password Security -->
+          <div class="admin-side-stack">
+            <div class="admin-panel admin-list-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Live Shared Library</h2>
+                <span class="admin-count-pill" id="admin-list-count">0 books</span>
+              </div>
+              <div class="admin-books-list" id="admin-books-list"></div>
+            </div>
+
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Account Security</h2>
+                <span class="admin-count-pill">Password</span>
+              </div>
+              <div id="admin-pw-alert" class="auth-alert" role="status" hidden></div>
+              <form id="admin-change-pw-form" class="admin-form" novalidate>
+                <div class="form-field">
+                  <label for="dash-current-pw">Current Password</label>
+                  <input type="password" id="dash-current-pw" autocomplete="current-password" placeholder="Current password" required />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="dash-new-pw">New Password</label>
+                    <input type="password" id="dash-new-pw" autocomplete="new-password" minlength="6" placeholder="Min. 6 chars" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="dash-confirm-pw">Confirm New</label>
+                    <input type="password" id="dash-confirm-pw" autocomplete="new-password" minlength="6" placeholder="Repeat password" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-ghost auth-submit">
+                  Update Admin Password
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section admin-achievements-section" id="admin-achievements" aria-labelledby="achievement-dashboard-heading">
+        <div class="container">
+          <div class="section-header bio-section-header">
+            <div>
+              <span class="section-index">02</span>
+              <h2 class="section-heading" id="achievement-dashboard-heading">Manage Achievements &amp; Honors</h2>
+            </div>
+            <p class="section-note">Add and manage awards, honors, and other achievements shown on the public homepage.</p>
+          </div>
+
+          <div class="admin-grid">
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h3 class="admin-panel-title" id="achievement-form-title">Add Achievement</h3>
+                <button type="button" class="text-link-btn" id="achievement-cancel-edit-btn" hidden>
+                  Cancel Edit
+                </button>
+              </div>
+
+              <div id="admin-achievement-alert" class="auth-alert" role="status" hidden></div>
+
+              <form id="admin-achievement-form" class="admin-form">
+                <input type="hidden" id="editing-achievement-id" value="" />
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="achievement-year">Year</label>
+                    <input type="text" id="achievement-year" placeholder="e.g. 2078 B.S. or 2025" />
+                  </div>
+                  <div class="form-field">
+                    <label for="achievement-category">Category *</label>
+                    <input type="text" id="achievement-category" placeholder="Award, Honor, Fellowship..." required />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="achievement-title">Achievement Title *</label>
+                  <input type="text" id="achievement-title" placeholder="Enter the award or achievement" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="achievement-organization">Organization</label>
+                  <input type="text" id="achievement-organization" placeholder="Issuing organization" />
+                </div>
+
+                <div class="form-field">
+                  <label for="achievement-description">Description</label>
+                  <textarea id="achievement-description" rows="3" placeholder="Add a short description"></textarea>
+                </div>
+
+                <div class="upload-group">
+                  <div class="upload-group-head">
+                    <span class="upload-label">Achievement Photo</span>
+                    <span class="upload-hint">Optional image, up to 4 MB (PNG, JPG, WEBP, or GIF).</span>
+                  </div>
+                  <div class="achievement-photo-preview-box">
+                    <img id="achievement-photo-preview" alt="Achievement photo preview" hidden />
+                    <span id="achievement-photo-preview-empty">No photo selected</span>
+                  </div>
+                  <input
+                    type="file"
+                    id="achievement-photo-file"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    class="file-input"
+                  />
+                </div>
+
+                <label class="checkbox-field" id="achievement-remove-photo-wrap" hidden>
+                  <input type="checkbox" id="achievement-remove-photo" />
+                  <span>Remove current photo</span>
+                </label>
+
+                <button type="submit" class="btn btn-primary auth-submit" id="achievement-submit-btn">
+                  + Add Achievement
+                </button>
+              </form>
+            </div>
+
+            <div class="admin-panel admin-list-panel">
+              <div class="admin-panel-head">
+                <h3 class="admin-panel-title">Current Achievements</h3>
+                <span class="admin-count-pill" id="achievement-list-count">0 entries</span>
+              </div>
+              <div class="admin-achievements-list" id="admin-achievements-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Preview PDF Modal -->
+    <div class="reader-modal" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+      <div class="reader-backdrop" id="reader-backdrop"></div>
+      <div class="reader-dialog">
+        <div class="reader-toolbar">
+          <div class="reader-meta">
+            <span class="reader-badge" id="reader-category">Novel</span>
+            <div>
+              <h3 class="reader-title" id="reader-title">Book Title</h3>
+              <p class="reader-sub" id="reader-sub"></p>
+            </div>
+          </div>
+          <div class="reader-actions">
+            <a id="reader-open-tab" class="reader-btn" href="#" target="_blank" rel="noopener noreferrer">Open in New Tab ↗</a>
+            <a id="reader-download" class="reader-btn reader-btn-accent" href="#" download>Download PDF</a>
+            <button type="button" class="reader-close" id="reader-close" aria-label="Close PDF reader">×</button>
+          </div>
+        </div>
+        <div class="reader-body">
+          <iframe id="reader-frame" class="reader-frame" title="PDF preview" src="about:blank"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>

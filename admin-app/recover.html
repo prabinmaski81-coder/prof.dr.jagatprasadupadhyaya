@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Account Recovery — The Pustakalaya Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-admin-page="recover">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          <span class="brand-mark">RA</span>
+          <span class="brand-text">
+            <span class="brand-title">The Pustakalaya</span>
+            <span class="brand-sub">Private Admin Console · Port 4000</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Admin navigation">
+          <a href="/">Admin Sign In</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <div class="hero-glow auth-glow" aria-hidden="true"></div>
+      <div class="auth-center-wrap is-wide">
+        <div class="auth-center-header">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Owner Account Recovery</span>
+          </p>
+          <h1 class="auth-center-title">Recover Admin Account</h1>
+          <p class="auth-center-subtitle">
+            Verify your registered admin email to reset your password via email code, or update it directly with your current password.
+          </p>
+        </div>
+
+        <section class="auth-card" aria-label="Admin account recovery">
+          <ol class="recovery-steps-inline" id="owner-recovery-steps">
+            <li class="recovery-step is-active" data-step="1">
+              <span class="step-num">1</span>
+              <strong>Registered Mail</strong>
+            </li>
+            <li class="recovery-step" data-step="2">
+              <span class="step-num">2</span>
+              <strong>Verify &amp; Reset</strong>
+            </li>
+            <li class="recovery-step" data-step="3">
+              <span class="step-num">3</span>
+              <strong>Done</strong>
+            </li>
+          </ol>
+
+          <div class="role-switch" role="tablist" aria-label="Reset option">
+            <button
+              type="button"
+              class="reset-mode-btn is-active"
+              data-reset-mode="forgot"
+              aria-selected="true"
+            >
+              Forgot Password
+            </button>
+            <button
+              type="button"
+              class="reset-mode-btn"
+              data-reset-mode="change"
+              aria-selected="false"
+            >
+              Reset With Password
+            </button>
+          </div>
+
+          <div id="owner-recover-alert" class="auth-alert" role="alert" hidden></div>
+
+          <!-- FORGOT FLOW -->
+          <div id="owner-forgot-flow" class="auth-form">
+            <form id="owner-forgot-step1" class="auth-form" novalidate>
+              <div class="form-field">
+                <label for="owner-forgot-email">Registered Admin Email</label>
+                <input
+                  type="email"
+                  id="owner-forgot-email"
+                  autocomplete="username"
+                  placeholder="Enter registered admin email"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary auth-submit">
+                Send Recovery Code →
+              </button>
+            </form>
+
+            <form id="owner-forgot-step2" class="auth-form" novalidate hidden>
+              <div class="registered-email-box">
+                <div>
+                  <span class="registered-email-label">Registered Admin Email</span>
+                  <strong class="registered-email-value" id="owner-registered-email-display"></strong>
+                </div>
+                <button type="button" class="text-link-btn" id="owner-change-email-btn">
+                  Change
+                </button>
+              </div>
+
+              <div class="reset-code-banner" id="owner-reset-code-banner" hidden></div>
+
+              <div class="form-field">
+                <label for="owner-forgot-code">6-Digit Verification Code</label>
+                <input
+                  type="text"
+                  id="owner-forgot-code"
+                  inputmode="numeric"
+                  maxlength="6"
+                  placeholder="Enter 6-digit code"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="owner-forgot-new">New Password</label>
+                <input
+                  type="password"
+                  id="owner-forgot-new"
+                  autocomplete="new-password"
+                  minlength="6"
+                  placeholder="Minimum 6 characters"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="owner-forgot-confirm">Confirm New Password</label>
+                <input
+                  type="password"
+                  id="owner-forgot-confirm"
+                  autocomplete="new-password"
+                  minlength="6"
+                  placeholder="Re-enter new password"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary auth-submit">
+                Reset Admin Password
+              </button>
+
+              <p class="auth-switch-hint">
+                Need another code?
+                <button type="button" class="text-link-btn" id="owner-resend-code-btn">
+                  Resend code
+                </button>
+              </p>
+            </form>
+
+            <div id="owner-forgot-done" class="recovery-done" hidden>
+              <p class="recovery-done-badge">✓ Recovered</p>
+              <h2 class="recovery-done-title">Admin Password Updated</h2>
+              <p class="recovery-done-text">
+                Your password has been updated. Return to Admin Sign In to access the dashboard.
+              </p>
+              <a href="/" class="btn btn-primary auth-submit">
+                Return to Admin Sign In →
+              </a>
+            </div>
+          </div>
+
+          <!-- RESET WITH CURRENT PASSWORD -->
+          <form id="owner-change-form" class="auth-form" novalidate hidden>
+            <div class="form-field">
+              <label for="owner-change-email">Registered Admin Email</label>
+              <input
+                type="email"
+                id="owner-change-email"
+                autocomplete="username"
+                placeholder="Enter registered admin email"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="owner-change-current">Current Password</label>
+              <input
+                type="password"
+                id="owner-change-current"
+                autocomplete="current-password"
+                placeholder="Enter current password"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="owner-change-new">New Password</label>
+              <input
+                type="password"
+                id="owner-change-new"
+                autocomplete="new-password"
+                minlength="6"
+                placeholder="Minimum 6 characters"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="owner-change-confirm">Confirm New Password</label>
+              <input
+                type="password"
+                id="owner-change-confirm"
+                autocomplete="new-password"
+                minlength="6"
+                placeholder="Re-enter new password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary auth-submit">
+              Update Admin Password
+            </button>
+          </form>
+        </section>
+
+        <div class="auth-links-row">
+          <a href="/" class="back-link">← Back to Admin Sign In</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>

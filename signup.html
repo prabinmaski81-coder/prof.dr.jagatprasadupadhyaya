@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up — The Pustakalaya</title>
+    <meta
+      name="description"
+      content="Create a free reader account on The Pustakalaya."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="signup">
+    <a class="skip-link" href="#signup-card">Skip to sign up form</a>
+
+    <!-- Sticky Editorial Navigation -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="The Pustakalaya home">
+          <span class="brand-mark" id="brand-monogram">JPU</span>
+          <span class="brand-text">
+            <span class="brand-title" id="brand-title">The Pustakalaya</span>
+            <span class="brand-sub" id="brand-subtitle">Author Archive &amp; Reading Room</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html#biography">Biography</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="books.html">Books</a>
+          <span class="nav-auth-slot" id="nav-auth-slot"></span>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="index.html">Home</a>
+        <a href="index.html#biography">Biography</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="books.html">Books</a>
+        <div class="mobile-auth-slot" id="mobile-auth-slot"></div>
+      </div>
+    </header>
+
+    <!-- Centered Sign Up Card -->
+    <main class="auth-main">
+      <div class="hero-glow auth-glow" aria-hidden="true"></div>
+
+      <div class="auth-center-wrap">
+        <div class="auth-center-header">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>New Reader Account</span>
+          </p>
+          <h1 class="auth-center-title">Create Account</h1>
+          <p class="auth-center-subtitle">
+            Register with your email to join The Pustakalaya reading room.
+          </p>
+        </div>
+
+        <section class="auth-card" id="signup-card" aria-label="Sign up form">
+          <div id="signup-alert" class="auth-alert" role="alert" hidden></div>
+
+          <form id="signup-form" class="auth-form" novalidate>
+            <div class="form-field">
+              <label for="signup-name">Full Name</label>
+              <input
+                type="text"
+                id="signup-name"
+                name="name"
+                autocomplete="name"
+                placeholder="Your full name"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="signup-email">Email Address</label>
+              <input
+                type="email"
+                id="signup-email"
+                name="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="signup-password">Password</label>
+              <input
+                type="password"
+                id="signup-password"
+                name="password"
+                autocomplete="new-password"
+                placeholder="Minimum 6 characters"
+                minlength="6"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="signup-confirm">Confirm Password</label>
+              <input
+                type="password"
+                id="signup-confirm"
+                name="confirm"
+                autocomplete="new-password"
+                placeholder="Re-enter your password"
+                minlength="6"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit">
+              Create Account
+            </button>
+
+            <p class="auth-switch-hint">
+              Already have an account?
+              <a href="login.html" class="text-link-btn">Sign in here</a>
+            </p>
+          </form>
+        </section>
+
+        <div class="auth-links-row">
+          <a href="index.html" class="back-link">← Back to Author Profile</a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer class="site-footer">
+      <div class="container footer-bottom footer-bottom-solo">
+        <span>© <span id="footer-year"></span> <span id="footer-author"></span>. All rights reserved.</span>
+        <a href="books.html" class="back-to-top">Browse Books →</a>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

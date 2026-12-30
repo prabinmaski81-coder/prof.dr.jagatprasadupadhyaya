@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Recovery — The Pustakalaya</title>
+    <meta
+      name="description"
+      content="Recover your reader account or reset your password using your registered email address."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="recover">
+    <a class="skip-link" href="#recovery-card">Skip to account recovery</a>
+
+    <!-- Sticky Editorial Navigation -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="The Pustakalaya home">
+          <span class="brand-mark" id="brand-monogram">RA</span>
+          <span class="brand-text">
+            <span class="brand-title" id="brand-title">The Pustakalaya</span>
+            <span class="brand-sub" id="brand-subtitle">Author Archive &amp; Reading Room</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html#biography">Biography</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="books.html">Books</a>
+          <span class="nav-auth-slot" id="nav-auth-slot"></span>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="index.html">Home</a>
+        <a href="index.html#biography">Biography</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="books.html">Books</a>
+        <div class="mobile-auth-slot" id="mobile-auth-slot"></div>
+      </div>
+    </header>
+
+    <!-- Centered Account Recovery Card -->
+    <main class="auth-main">
+      <div class="hero-glow auth-glow" aria-hidden="true"></div>
+
+      <div class="auth-center-wrap is-wide">
+        <div class="auth-center-header">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Account Recovery</span>
+          </p>
+          <h1 class="auth-center-title">Recover Your Account</h1>
+          <p class="auth-center-subtitle">
+            Verify your registered email address to reset your password, or change it directly if you know your current password.
+          </p>
+        </div>
+
+        <section class="auth-card" id="recovery-card" aria-label="Account recovery form">
+          <!-- Step progress indicator -->
+          <ol class="recovery-steps-inline" id="recovery-steps" aria-label="Recovery steps">
+            <li class="recovery-step is-active" data-step="1">
+              <span class="step-num">1</span>
+              <strong>Registered Mail</strong>
+            </li>
+            <li class="recovery-step" data-step="2">
+              <span class="step-num">2</span>
+              <strong>Verify &amp; Reset</strong>
+            </li>
+            <li class="recovery-step" data-step="3">
+              <span class="step-num">3</span>
+              <strong>Done</strong>
+            </li>
+          </ol>
+
+          <div class="role-switch" role="tablist" aria-label="Reset option">
+            <button
+              type="button"
+              class="reset-mode-btn is-active"
+              data-reset-mode="forgot"
+              aria-selected="true"
+            >
+              Forgot Password
+            </button>
+            <button
+              type="button"
+              class="reset-mode-btn"
+              data-reset-mode="change"
+              aria-selected="false"
+            >
+              Reset With Password
+            </button>
+          </div>
+
+          <div id="recover-alert" class="auth-alert" role="alert" hidden></div>
+
+          <!-- FORGOT PASSWORD FLOW -->
+          <div id="user-forgot-flow" class="auth-form">
+            <form id="user-forgot-step1" class="auth-form" novalidate>
+              <div class="form-field">
+                <label for="forgot-email">Registered Email Address</label>
+                <input
+                  type="email"
+                  id="forgot-email"
+                  autocomplete="email"
+                  placeholder="Enter your registered email"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary auth-submit" id="send-user-reset-code-btn">
+                Send Recovery Code →
+              </button>
+            </form>
+
+            <form id="user-forgot-step2" class="auth-form" novalidate hidden>
+              <div class="registered-email-box">
+                <div>
+                  <span class="registered-email-label">Registered Email</span>
+                  <strong class="registered-email-value" id="user-registered-email-display"></strong>
+                </div>
+                <button type="button" class="text-link-btn" id="user-change-email-btn">
+                  Change
+                </button>
+              </div>
+
+              <div class="reset-code-banner" id="user-reset-code-banner" hidden></div>
+
+              <div class="form-field">
+                <label for="forgot-code">6-Digit Verification Code</label>
+                <input
+                  type="text"
+                  id="forgot-code"
+                  inputmode="numeric"
+                  maxlength="6"
+                  placeholder="Enter 6-digit code"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="forgot-new-password">New Password</label>
+                <input
+                  type="password"
+                  id="forgot-new-password"
+                  autocomplete="new-password"
+                  minlength="6"
+                  placeholder="Minimum 6 characters"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="forgot-confirm-password">Confirm New Password</label>
+                <input
+                  type="password"
+                  id="forgot-confirm-password"
+                  autocomplete="new-password"
+                  minlength="6"
+                  placeholder="Re-enter new password"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary auth-submit">
+                Reset Password
+              </button>
+
+              <p class="auth-switch-hint">
+                Didn’t receive it?
+                <button type="button" class="text-link-btn" id="user-resend-code-btn">
+                  Resend code
+                </button>
+              </p>
+            </form>
+
+            <div id="user-forgot-done" class="recovery-done" hidden>
+              <p class="recovery-done-badge">✓ Recovered</p>
+              <h2 class="recovery-done-title">Password Updated</h2>
+              <p class="recovery-done-text">
+                Your password has been reset successfully. You can now sign in with your new password.
+              </p>
+              <a href="login.html" class="btn btn-primary auth-submit">
+                Return to Login →
+              </a>
+            </div>
+          </div>
+
+          <!-- CHANGE PASSWORD FLOW (When Current Password Is Known) -->
+          <form id="user-change-form" class="auth-form" novalidate hidden>
+            <div class="registered-email-box" id="user-session-email-box" hidden>
+              <div>
+                <span class="registered-email-label">Registered Email</span>
+                <strong class="registered-email-value" id="user-session-email-display"></strong>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="change-current-password">Current Password</label>
+              <input
+                type="password"
+                id="change-current-password"
+                autocomplete="current-password"
+                placeholder="Enter current password"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="change-new-password">New Password</label>
+              <input
+                type="password"
+                id="change-new-password"
+                autocomplete="new-password"
+                minlength="6"
+                placeholder="Minimum 6 characters"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="change-confirm-password">Confirm New Password</label>
+              <input
+                type="password"
+                id="change-confirm-password"
+                autocomplete="new-password"
+                minlength="6"
+                placeholder="Re-enter new password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary auth-submit">
+              Update Password
+            </button>
+          </form>
+        </section>
+
+        <div class="auth-links-row">
+          <a href="login.html" class="back-link">← Back to Login</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom footer-bottom-solo">
+        <span>© <span id="footer-year"></span> <span id="footer-author"></span>. All rights reserved.</span>
+        <a href="login.html" class="back-to-top">Back to Login →</a>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

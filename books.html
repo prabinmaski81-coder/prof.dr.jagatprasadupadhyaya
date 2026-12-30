@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Books &amp; Reading Room — The Pustakalaya</title>
+    <meta
+      name="description"
+      content="Browse all books with front-page cover art and open each book's PDF edition directly in the reading room."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="books">
+    <a class="skip-link" href="#books-list">Skip to books</a>
+
+    <!-- Sticky Editorial Navigation -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="The Pustakalaya home">
+          <span class="brand-mark" id="brand-monogram">RA</span>
+          <span class="brand-text">
+            <span class="brand-title" id="brand-title">The Pustakalaya</span>
+            <span class="brand-sub" id="brand-subtitle">Author Archive &amp; Reading Room</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="biography-en.html">Biography</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="books.html" class="is-active" aria-current="page">Books</a>
+          <button type="button" class="nav-cta nav-cta-subtle" id="open-featured-btn">
+            Featured
+          </button>
+          <span class="nav-auth-slot" id="nav-auth-slot"></span>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="index.html">Home</a>
+        <a href="biography-en.html">Biography</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="books.html" class="is-active" aria-current="page">Books</a>
+        <button type="button" class="nav-cta mobile-cta" id="mobile-featured-btn">
+          Read Featured Book
+        </button>
+        <div class="mobile-auth-slot" id="mobile-auth-slot"></div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Books Page Header -->
+      <section class="books-page-hero" aria-labelledby="books-heading">
+        <div class="hero-glow books-glow" aria-hidden="true"></div>
+        <div class="container books-page-hero-inner">
+          <div>
+            <a href="index.html" class="back-link">← Back to Author Profile</a>
+            <p class="eyebrow books-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span id="books-author-label">Dr. Jagat Prasad Upadhyaya Complete Library</span>
+            </p>
+            <h1 class="books-page-title" id="books-heading">
+              Books &amp; Reading Room
+            </h1>
+            <p class="books-page-lead">
+              Select any book title or front-page cover below to open its PDF edition right inside the reader.
+            </p>
+            <div id="books-admin-shortcut" hidden></div>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter books by category" id="book-filters"></div>
+        </div>
+      </section>
+
+      <!-- Full Books Catalogue -->
+      <section class="section books-catalogue-section" id="books-list" aria-label="Book catalogue">
+        <div class="container">
+          <div class="books-grid" id="books-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer class="site-footer">
+
+      <div class="container footer-bottom">
+        <span>© <span id="footer-year"></span> <span id="footer-author"></span>. All rights reserved.</span>
+        <a href="#top" class="back-to-top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <!-- In-Page PDF Reader Modal -->
+    <div
+      class="reader-modal"
+      id="reader-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reader-title"
+      hidden
+    >
+      <div class="reader-backdrop" id="reader-backdrop"></div>
+      <div class="reader-dialog">
+        <div class="reader-toolbar">
+          <div class="reader-meta">
+            <span class="reader-badge" id="reader-category">Novel</span>
+            <div>
+              <h3 class="reader-title" id="reader-title">Book Title</h3>
+              <p class="reader-sub" id="reader-sub">Year · Pages · ISBN</p>
+            </div>
+          </div>
+
+          <div class="reader-actions">
+            <a
+              id="reader-open-tab"
+              class="reader-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in New Tab ↗
+            </a>
+            <a id="reader-download" class="reader-btn reader-btn-accent" href="#" download>
+              Download PDF
+            </a>
+            <button
+              type="button"
+              class="reader-close"
+              id="reader-close"
+              aria-label="Close PDF reader"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+
+        <div class="reader-body">
+          <iframe
+            id="reader-frame"
+            class="reader-frame"
+            title="PDF book reader"
+            src="about:blank"
+          ></iframe>
+          <div class="reader-fallback" id="reader-fallback">
+            <span>Having trouble previewing the PDF inline?</span>
+            <a id="reader-fallback-link" href="#" target="_blank" rel="noopener noreferrer">
+              Open the PDF directly in a new tab
+            </a>
+            <span>or download it above.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

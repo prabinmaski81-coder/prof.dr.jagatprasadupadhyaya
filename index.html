@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Pustakalaya — Author Archive &amp; Reading Room</title>
+    <meta
+      name="description"
+      content="Short author biography, literary achievements, and access to the complete digital books archive."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#biography">Skip to biography</a>
+
+    <!-- Sticky Editorial Navigation -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="The Pustakalaya home">
+          <span class="brand-mark" id="brand-monogram">RA</span>
+          <span class="brand-text">
+            <span class="brand-title" id="brand-title">The Pustakalaya</span>
+            <span class="brand-sub" id="brand-subtitle">Author Archive &amp; Reading Room</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="biography-en.html">Biography</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="books.html">Books</a>
+          <span class="nav-auth-slot" id="nav-auth-slot"></span>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="biography-en.html">Biography</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="books.html">Books</a>
+        <div class="mobile-auth-slot" id="mobile-auth-slot"></div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Editorial Spread -->
+      <section class="hero" aria-label="Author introduction">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span id="author-location">Budhanilkantha Municipality–12, Adarshanagar, Kapan, Kathmandu, Nepal</span>
+            </p>
+            <h1 class="hero-title" id="author-name">Rohan Adhikari</h1>
+            <p class="hero-tagline" id="author-tagline">Novelist, Essayist &amp; Historian</p>
+            <p class="hero-lead" id="author-hero-lead"></p>
+
+            <div class="hero-actions">
+              <a href="books.html" class="btn btn-primary">Explore Books →</a>
+              <a href="biography-en.html" class="btn btn-ghost">Read Biography</a>
+            </div>
+
+            <dl class="hero-stats" id="hero-stats" aria-label="Author highlights"></dl>
+          </div>
+
+          <figure class="hero-portrait-frame">
+            <div class="portrait-mat">
+              <img
+                id="author-portrait"
+                src="images/author-portrait.jpg"
+                alt="Author portrait"
+                loading="eager"
+              />
+            </div>
+            <figcaption class="portrait-caption">
+              <span id="portrait-caption-name">Rohan Adhikari</span>
+              <span>Archival Edition</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Short Biography -->
+      <section class="section section-bordered" id="biography" aria-labelledby="bio-heading">
+        <div class="container bio-grid">
+          <div class="section-label-col">
+            <span class="section-index">01</span>
+            <h2 class="section-kicker" id="bio-heading">Biography</h2>
+          </div>
+
+          <div class="bio-content">
+            <p class="bio-lead" id="author-short-bio"></p>
+            <div class="bio-paragraphs" id="author-extended-bio"></div>
+
+            <blockquote class="editorial-quote">
+              <p id="author-quote-text"></p>
+              <cite id="author-quote-source"></cite>
+            </blockquote>
+            <a href="biography-en.html" class="bio-full-link">Read the full biography →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Next-Page CTA Band (No book list on home page) -->
+      <section class="section section-bordered library-cta-section" aria-labelledby="library-cta-heading">
+        <div class="container library-cta-card reveal">
+          <div>
+            <span class="section-index">02</span>
+            <h2 class="library-cta-heading" id="library-cta-heading">
+              Visit the Reading Room
+            </h2>
+            <p class="library-cta-text">
+              Explore the complete collection of published books with front-page covers and readable PDF editions on the library page.
+            </p>
+          </div>
+          <a href="books.html" class="btn btn-primary library-cta-btn">
+            Explore Books →
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand" id="footer-brand">The Pustakalaya</p>
+          <p class="footer-note" id="footer-note"></p>
+        </div>
+        <div class="footer-links" id="footer-links"></div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span id="footer-year"></span> <span id="footer-author"></span>. All rights reserved.</span>
+        <a href="#top" class="back-to-top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

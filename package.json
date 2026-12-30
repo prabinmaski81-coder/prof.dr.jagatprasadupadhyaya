@@ -1,0 +1,17 @@
+{
+  "name": "the-pustakalaya",
+  "version": "2.0.0",
+  "description": "The Pustakalaya public website (port 3000) and completely separate private local admin console (127.0.0.1:4000) sharing a backend JSON database & SMTP email server.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "admin": "node admin-server.js",
+    "start:all": "node start-all.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nodemailer": "^6.10.0"
+  }
+}
