@@ -88,7 +88,7 @@
   if (page === "login") {
     const me = await api("/api/admin/me");
     if (me.ok && me.data.session) {
-      window.location.href = "/dashboard";
+      window.location.href = "/admin/dashboard";
       return;
     }
 
@@ -112,7 +112,7 @@
       }
       showMsg(alertEl, "Authenticated. Opening Admin Dashboard…", "success");
       setTimeout(() => {
-        window.location.href = "/dashboard";
+        window.location.href = "/admin/dashboard";
       }, 300);
     });
   }
@@ -251,9 +251,11 @@
   if (page === "dashboard") {
     const me = await api("/api/admin/me");
     if (!me.ok || !me.data.session) {
-      window.location.href = "/";
+      window.location.href = "/admin";
       return;
     }
+    const storageMode = await api("/api/admin/storage-mode");
+    const blobUploadsEnabled = storageMode.ok && storageMode.data.mode === "blob";
 
     const workspace = document.getElementById("admin-workspace");
     if (workspace) workspace.hidden = false;
@@ -262,7 +264,7 @@
 
     document.getElementById("admin-logout-btn")?.addEventListener("click", async () => {
       await api("/api/admin/logout", { method: "POST" });
-      window.location.href = "/logout";
+      window.location.href = "/admin/logout";
     });
 
     // PDF preview modal
@@ -326,15 +328,22 @@
 
     let coverDataUrl = "";
     let pdfDataUrl = "";
+    let coverPreviewObjectUrl = "";
     let confirmDeleteId = null;
     let cachedBooks = [];
 
     function setPreviewImg(src) {
       if (src) {
-        coverPreviewImg.src = assetUrl(src);
+        if (coverPreviewObjectUrl && src !== coverPreviewObjectUrl) {
+          URL.revokeObjectURL(coverPreviewObjectUrl);
+          coverPreviewObjectUrl = "";
+        }
+        coverPreviewImg.src = src.startsWith("blob:") ? src : assetUrl(src);
         coverPreviewImg.hidden = false;
         coverPreviewEmpty.hidden = true;
       } else {
+        if (coverPreviewObjectUrl) URL.revokeObjectURL(coverPreviewObjectUrl);
+        coverPreviewObjectUrl = "";
         coverPreviewImg.hidden = true;
         coverPreviewEmpty.hidden = false;
       }
@@ -345,11 +354,18 @@
       if (!file) return;
       if (file.size > 4 * 1024 * 1024) {
         showMsg(toast, "Cover image must be under 4 MB.", "error");
+        coverFileEl.value = "";
         return;
       }
-      coverDataUrl = await readFileAsDataUrl(file);
+      if (blobUploadsEnabled) {
+        coverDataUrl = "";
+        if (coverPreviewObjectUrl) URL.revokeObjectURL(coverPreviewObjectUrl);
+        coverPreviewObjectUrl = URL.createObjectURL(file);
+      } else {
+        coverDataUrl = await readFileAsDataUrl(file);
+      }
       coverUrlEl.value = "";
-      setPreviewImg(coverDataUrl);
+      setPreviewImg(blobUploadsEnabled ? coverPreviewObjectUrl : coverDataUrl);
     });
 
     coverUrlEl?.addEventListener("input", () => {
@@ -375,7 +391,7 @@
         pdfFileEl.value = "";
         return;
       }
-      pdfDataUrl = await readFileAsDataUrl(file);
+      pdfDataUrl = blobUploadsEnabled ? "" : await readFileAsDataUrl(file);
       pdfUrlEl.value = "";
       pdfNote.textContent = `Ready to upload: ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
     });
@@ -432,7 +448,7 @@
         api("/api/admin/stats"),
       ]);
       if (booksRes.status === 401 || statsRes.status === 401) {
-        window.location.href = "/";
+        window.location.href = "/admin";
         return;
       }
 
@@ -538,9 +554,25 @@
         featured: featuredEl.checked,
         cover: coverUrlEl.value.trim() || undefined,
         pdf: pdfUrlEl.value.trim() || undefined,
-        coverDataUrl: coverDataUrl || undefined,
-        pdfDataUrl: pdfDataUrl || undefined,
+        coverDataUrl: blobUploadsEnabled ? undefined : coverDataUrl || undefined,
+        pdfDataUrl: blobUploadsEnabled ? undefined : pdfDataUrl || undefined,
       };
+
+      if (blobUploadsEnabled) {
+        try {
+          const coverFile = coverFileEl.files && coverFileEl.files[0];
+          const pdfFile = pdfFileEl.files && pdfFileEl.files[0];
+          if (coverFile) {
+            payload.coverBlobPath = await window.pustakalayaBlobUpload(coverFile, "cover");
+          }
+          if (pdfFile) {
+            payload.pdfBlobPath = await window.pustakalayaBlobUpload(pdfFile, "pdf");
+          }
+        } catch (error) {
+          showMsg(toast, error.message || "Could not upload the selected file.", "error");
+          return;
+        }
+      }
 
       const res = editingId
         ? await api(`/api/admin/books/${encodeURIComponent(editingId)}`, {
@@ -626,13 +658,20 @@
     let cachedAchievements = [];
     let confirmingAchievementId = null;
     let achievementPhotoDataUrl = "";
+    let achievementPhotoPreviewObjectUrl = "";
 
     function setAchievementPhotoPreview(src) {
       if (src) {
-        achievementPhotoPreview.src = assetUrl(src);
+        if (achievementPhotoPreviewObjectUrl && src !== achievementPhotoPreviewObjectUrl) {
+          URL.revokeObjectURL(achievementPhotoPreviewObjectUrl);
+          achievementPhotoPreviewObjectUrl = "";
+        }
+        achievementPhotoPreview.src = src.startsWith("blob:") ? src : assetUrl(src);
         achievementPhotoPreview.hidden = false;
         achievementPhotoPreviewEmpty.hidden = true;
       } else {
+        if (achievementPhotoPreviewObjectUrl) URL.revokeObjectURL(achievementPhotoPreviewObjectUrl);
+        achievementPhotoPreviewObjectUrl = "";
         achievementPhotoPreview.removeAttribute("src");
         achievementPhotoPreview.hidden = true;
         achievementPhotoPreviewEmpty.hidden = false;
@@ -654,7 +693,7 @@
     async function refreshAchievements() {
       const res = await api("/api/admin/achievements");
       if (res.status === 401) {
-        window.location.href = "/";
+        window.location.href = "/admin";
         return;
       }
       cachedAchievements = res.data.achievements || [];
@@ -760,9 +799,17 @@
         return;
       }
       try {
-        achievementPhotoDataUrl = await readFileAsDataUrl(file);
+        if (blobUploadsEnabled) {
+          achievementPhotoDataUrl = "";
+          if (achievementPhotoPreviewObjectUrl) URL.revokeObjectURL(achievementPhotoPreviewObjectUrl);
+          achievementPhotoPreviewObjectUrl = URL.createObjectURL(file);
+        } else {
+          achievementPhotoDataUrl = await readFileAsDataUrl(file);
+        }
         if (achievementRemovePhoto) achievementRemovePhoto.checked = false;
-        setAchievementPhotoPreview(achievementPhotoDataUrl);
+        setAchievementPhotoPreview(
+          blobUploadsEnabled ? achievementPhotoPreviewObjectUrl : achievementPhotoDataUrl
+        );
       } catch (error) {
         showMsg(achievementAlert, error.message || "Could not read the selected photo.", "error");
       }
@@ -788,9 +835,20 @@
         title: achievementTitle.value.trim(),
         organization: achievementOrganization.value.trim(),
         description: achievementDescription.value.trim(),
-        imageDataUrl: achievementPhotoDataUrl || undefined,
+        imageDataUrl: blobUploadsEnabled ? undefined : achievementPhotoDataUrl || undefined,
         removeImage: achievementRemovePhoto.checked,
       };
+      if (blobUploadsEnabled && !achievementRemovePhoto.checked) {
+        const imageFile = achievementPhotoFile.files && achievementPhotoFile.files[0];
+        if (imageFile) {
+          try {
+            payload.imageBlobPath = await window.pustakalayaBlobUpload(imageFile, "achievement");
+          } catch (error) {
+            showMsg(achievementAlert, error.message || "Could not upload the selected photo.", "error");
+            return;
+          }
+        }
+      }
       const editingId = achievementEditingId.value;
       const res = editingId
         ? await api(`/api/admin/achievements/${encodeURIComponent(editingId)}`, {

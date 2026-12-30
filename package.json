@@ -1,17 +1,30 @@
 {
   "name": "the-pustakalaya",
   "version": "2.0.0",
-  "description": "The Pustakalaya public website (port 3000) and completely separate private local admin console (127.0.0.1:4000) sharing a backend JSON database & SMTP email server.",
+  "description": "The Pustakalaya website with local JSON storage and a Vercel deployment using Neon Postgres and private Blob storage.",
   "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
+    "prestart": "npm run build:client",
+    "preadmin": "npm run build:client",
     "start": "node server.js",
     "admin": "node admin-server.js",
-    "start:all": "node start-all.js",
-    "dev": "node --watch server.js"
+    "start:all": "npm run build:client && node start-all.js",
+    "dev": "node --watch server.js",
+    "build:client": "node scripts/build-client-assets.js",
+    "vercel-build": "node scripts/build-vercel.js",
+    "import:local": "node scripts/import-local-data.js"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^3.0.1",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "nodemailer": "^6.10.0"
+    "nodemailer": "^11.4.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

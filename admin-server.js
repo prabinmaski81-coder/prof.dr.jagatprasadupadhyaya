@@ -29,6 +29,10 @@ const ADMIN_APP_DIR = path.join(db.ROOT_DIR, "admin-app");
 app.disable("x-powered-by");
 app.use(express.json({ limit: "35mb" }));
 
+app.get("/api/admin/storage-mode", (req, res) => {
+  res.json({ ok: true, mode: "local" });
+});
+
 /* ---------- Loopback Defense-in-Depth ---------- */
 app.use((req, res, next) => {
   const ip = String((req.socket && req.socket.remoteAddress) || "");
@@ -220,6 +224,11 @@ app.use("/uploads", express.static(db.UPLOADS_DIR));
 const ADMIN_PAGES = {
   "/": "index.html",
   "/login": "index.html",
+  "/admin": "index.html",
+  "/admin/login": "index.html",
+  "/admin/recover": "recover.html",
+  "/admin/dashboard": "dashboard.html",
+  "/admin/logout": "logout.html",
   "/recover": "recover.html",
   "/dashboard": "dashboard.html",
   "/logout": "logout.html",
@@ -232,6 +241,7 @@ Object.entries(ADMIN_PAGES).forEach(([route, file]) => {
 });
 
 app.use(express.static(ADMIN_APP_DIR, { extensions: ["html"] }));
+app.use("/admin-app", express.static(ADMIN_APP_DIR, { extensions: ["html"] }));
 
 app.use((req, res) => {
   res.status(404).send("Not Found");
