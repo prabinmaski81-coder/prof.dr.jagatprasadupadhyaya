@@ -3,9 +3,8 @@
   "framework": "express",
   "cleanUrls": true,
   "functions": {
-  "server.js": {
-    "includeFiles": "{**/*.html,css/**/*,admin-app/css/**/*}"
+    "server.js": {
+      "includeFiles": "{*.html,css/**/*,js/**/*,images/**/*,admin-app/**/*,public/**/*}"
+    }
   }
-}
-
 }
